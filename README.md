@@ -19,10 +19,10 @@ In another terminal:
 curl -i http://127.0.0.1:8000/api/health
 ```
 
-You should get a 404 with this body:
+You should get a 200 with this body:
 
 ```json
-{"error":{"code":"not_found","message":"No such endpoint."}}
+{"data":{"status":"ok"}}
 ```
 
 ## Licence
