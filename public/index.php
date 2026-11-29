@@ -2,8 +2,11 @@
 
 declare(strict_types=1);
 
-require __DIR__ . '/../vendor/autoload.php';
+require_once __DIR__ . '/../src/http.php';
 
-http_response_code(404);
-header('Content-Type: application/json');
-echo json_encode(['error' => ['code' => 'not_found', 'message' => 'No such endpoint.']]), "\n";
+// Method, path, and the function that handles it. {id} matches digits only.
+$routes = [
+    ['GET', '/api/health', 'health_show']
+];
+
+route_dispatch($routes, $_SERVER['REQUEST_METHOD'], $_SERVER['REQUEST_URI']);
